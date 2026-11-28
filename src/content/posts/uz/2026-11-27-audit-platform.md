@@ -47,7 +47,7 @@ Maʼlumotlarni taqdim etish muddati (20-yanvar) oʻtkazib yuborilsa 5 ball, audi
 Tahlil davomida vazirlik tashkilotdan hujjatlar talab qilishga haqli emas, xavf darajasining oʻzi esa taʼsir choralarini qoʻllashga asos boʻlmaydi. 377-son buyruq va 538-son qarorga koʻra, har bir darajadan quyidagilar kelib chiqadi:
 
 | Xavf darajasi | Ball | Nima kelib chiqadi |
-|---|---|---|
+| --- | ---: | --- |
 | Yuqori | 81–100 | Qoidabuzarliklar bartaraf etilmagan boʻlsa, Tadbirkorlik subyektlarining huquqlari va qonuniy manfaatlarini himoya qilish boʻyicha vakil bilan kelishilgan holda tekshiruv |
 | Oʻrta | 61–81 | Ogohlantirish xati, bartaraf etish uchun bir oygacha muddat; soʻngra — yuqori daraja kabi |
 | Past | 61 ballgacha | Tekshiruv oʻtkazilmaydi |
@@ -63,7 +63,7 @@ Qonunning 12-moddasiga koʻra, vazirlik «Audit» orqali auditorlik tashkilotlar
 Nazoratning yillik sikli qonun, 538-son qaror va [«Auditorlik faoliyati toʻgʻrisidagi maʼlumotlar» shaklini toʻldirish qoidalarida](https://lex.uz/ru/docs/2251569) belgilangan muddatlardan tarkib topadi:
 
 | Muddat | Qadam | «Audit» orqali |
-|---|---|---|
+| --- | --- | --- |
 | 20-yanvar | Tashkilot yillik maʼlumotlarni taqdim etadi | Qogʻozda yoki elektron shaklda |
 | 1-fevral | Vazirlik xavf tahlilini yakunlaydi | Yoʻq, «Xavfni tahlil etish» tizimida |
 | 10-fevral | Vazirlik tashkilotga xavf darajasini maʼlum qiladi | Ha |

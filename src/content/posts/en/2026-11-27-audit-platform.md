@@ -61,7 +61,7 @@ A separate electronic system, "Risk analysis", sets the level automatically. The
 The ministry may not request documents during the analysis, and a risk level alone is not grounds for sanctions. The table shows what follows from each level.
 
 | Risk level | Points | What follows |
-|---|---|---|
+| --- | ---: | --- |
 | High | 81-100 | Inspection, agreed with the business ombudsman, if violations are not fixed |
 | Medium | 61-81 | Warning letter; up to a month to fix; then treated as high risk |
 | Low | up to 61 | No inspection |
@@ -77,7 +77,7 @@ Article 12 of the law has the ministry monitor firms remotely through "Audit". R
 The yearly cycle below comes from the law, Resolution No. 538 and the ministry's [rules on annual reporting](https://lex.uz/ru/docs/2251569).
 
 | When | Step | Through "Audit" |
-|---|---|---|
+| --- | --- | --- |
 | Jan 20 | Firm files annual information | On paper or online |
 | Feb 1 | Ministry completes risk analysis | No, "Risk analysis" system |
 | Feb 10 | Ministry tells each firm its risk level | Yes |
