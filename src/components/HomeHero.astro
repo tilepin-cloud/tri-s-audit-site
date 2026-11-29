@@ -1,0 +1,76 @@
+---
+/** Home hero (dark variant, approved 29.11.2026): the plain line of the firm, one short line, one orange button, four directions. */
+import { firm, type Lang } from '@/config/site';
+import { t, localePath } from '@/i18n/utils';
+import { getPage } from '@/lib/content';
+import Tick from '@/components/Tick.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = t(lang);
+const home = (await getPage(lang, 'home'))!;
+/** Typography only: the one-letter conjunction never ends a line. */
+const title = home.data.title.replace(/ (и|&|va) /u, ' $1 ');
+/** Short hero line: an existing interface string («работаем в Узбекистане с 2003 года»). */
+const since = tr('fact.registry');
+const directions = [
+  { label: tr('fact.auditTitle'), text: tr('fact.audit'), href: localePath(lang, 'services', 'audit') },
+  { label: tr('fact.isaTitle'), text: tr('fact.isa'), href: localePath(lang, 'services', 'tax') },
+  { label: tr('fact.ifrsTitle'), text: tr('fact.ifrs'), href: localePath(lang, 'services', 'ifrs') },
+  { label: tr('fact.forensicTitle'), text: tr('fact.forensic'), href: localePath(lang, 'services', 'forensic') },
+];
+const cta = { label: tr('cta.button'), href: localePath(lang, 'contacts') };
+---
+<section class="hero-dark on-navy" id="top">
+  <div class="wrap hero-wrap">
+    <h1>{title}</h1>
+    <p class="hero-since">{since}</p>
+    <div class="hero-bottom">
+      <a class="btn-accent hero-cta" href={cta.href}>{cta.label}</a>
+      <ul class="hero-dirs">
+        {directions.map((d) => (
+          <li>
+            <a href={d.href}>
+              <Tick size={18} stroke={2} />
+              <span>{d.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+<style>
+  .hero-dark { background: var(--c-navy); color: var(--c-white); display: flex; min-height: clamp(600px, calc(100svh - 97px), 760px); }
+  .hero-wrap { flex: 1; display: flex; flex-direction: column; padding-top: 88px; padding-bottom: 56px; }
+  .hero-dark h1 {
+    font-family: var(--f-serif); font-weight: 600; color: var(--c-white);
+    font-size: clamp(46px, 8.4vw, 122px); line-height: 0.98; letter-spacing: -0.016em; word-spacing: 0.04em;
+    max-width: 8.6em; text-wrap: balance; margin: 0 0 0 -0.02em;
+  }
+  .hero-since {
+    margin: 40px 0 0; font-family: var(--f-serif); font-weight: 400; font-size: 21px; line-height: 1.3;
+    color: color-mix(in srgb, var(--c-white) 84%, transparent);
+  }
+  .hero-since::first-letter { text-transform: uppercase; }
+  .hero-bottom { margin-top: auto; padding-top: 96px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: end; }
+  .hero-cta { grid-column: 1 / span 4; justify-self: start; padding: 0 26.5px; font-size: 17px; }
+  .hero-dirs { grid-column: 6 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .hero-dirs a {
+    display: flex; align-items: center; gap: 10px; min-height: 44px; padding-top: 16px;
+    border-top: 1px solid color-mix(in srgb, var(--c-white) 30%, transparent);
+    font-family: var(--f-label); font-weight: 600; font-size: 18px; color: var(--c-white);
+  }
+  .hero-dirs :global(.tick) { color: var(--c-orange); }
+  @media (max-width: 1000px) {
+    .hero-dirs { grid-column: 5 / -1; }
+  }
+  @media (max-width: 760px) {
+    .hero-dark { min-height: 0; }
+    .hero-wrap { padding-top: 44px; padding-bottom: 40px; }
+    .hero-dark h1 { font-size: 12.4vw; max-width: none; }
+    .hero-since { font-size: 18px; margin-top: 24px; }
+    .hero-bottom { display: block; padding-top: 0; margin-top: 28px; }
+    .hero-cta { display: inline-flex; }
+    .hero-dirs { margin-top: 40px; grid-template-columns: 1fr 1fr; gap: 24px; }
+  }
+</style>

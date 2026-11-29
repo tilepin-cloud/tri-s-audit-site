@@ -30,6 +30,7 @@ const groups = [
             <div class="portrait">{m.data.photo ? <img src={m.data.photo.src} alt="" width={m.data.photo.width} height={m.data.photo.height} loading="lazy" /> : <span aria-hidden="true">{initials(m.data.name)}</span>}</div>
             <h3><a href={localePath(lang, 'team', entryKey(m))}>{m.data.name}</a></h3>
             <p class="role">{m.data.role}</p>
+            {m.data.summary && <p class="summary">{m.data.summary}</p>}
           </article>
         ))}
       </div>

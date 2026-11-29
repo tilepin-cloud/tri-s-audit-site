@@ -66,6 +66,8 @@ const team = defineCollection({
     z.object({
       name: z.string(),
       role: z.string(),
+      /** One or two lines for the cards: a short biography or achievements. */
+      summary: z.string().max(220).optional(),
       credentials: z.array(z.string()).default([]),
       photo: image().optional(),
       linkedin: z.string().url().optional(),

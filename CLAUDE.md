@@ -19,7 +19,7 @@ texts, human author on every post, three languages by `translationKey`, nothing 
 | `src/styles/magazine.css` | the magazine layout of the article page and the lists of articles |
 | `scripts/` | `check-content.mjs` gate, `new-post.mjs` scaffold, `indexnow.mjs`, `panel.mjs` the control panel; shared readers in `lib/content-files.mjs` |
 | `public/_headers`, `public/_redirects` | security headers and 301 map for Cloudflare |
-| `design-v3/` | the approved static page of design v3 (visual source of truth, not built); `CREDITS.md` at the root lists photo and font credits |
+| `design-v3/` | the static page of design v3 (reference for the inner pages; superseded on the home page on 29.11.2026, not built); `CREDITS.md` at the root lists photo and font credits |
 | `prototype/` | the HTML prototype of three screens in the v1 design (superseded, not built) |
 
 ## Commands
@@ -53,23 +53,41 @@ shows as many posts as the repository publishes.
 
 ## Conventions
 
-- Design v3 (approved by the partners, source of truth: the static page in `design-v3/`): white tall header with
-  the owl mark and the wordmark; full-bleed hero with the mountain photo under a dark gradient and the firm name as
-  the title; navy `#0F2A44` panels with thin-bordered cards; numbered steps; the leadership block on the `#EEF5FB`
-  band; posts as bordered cards; sky `#3080C0` contact panel; near-black `#0B1420` footer. Sections breathe at
-  128–136 px. Colours and fonts only from the tokens in `global.css`. Fonts were changed by the
-  owner on 27.11.2026 to the pairing of a printed magazine on every page: Piazzolla (serif) for the big titles and the
-  reading text, Onest (sans) for the interface — menu, buttons, labels, small headings, tables. The
-  wordmark and the firm name of the hero are Piazzolla too. All from Fontsource. Orange `#F87831` appears only in hover and focus states and
-  under the current language: text links get an orange underline on hover, buttons and cards never. One light scheme.
+- Home page, redesign of 29.11.2026 (owner's decision; it replaces design v3 on the home page, `design-v3/` is kept
+  as the reference of the earlier look and is not deleted). Reasons, in the owner's words: more air, an ultra-modern
+  and bright look as far as the audit profession allows, no photograph in the hero, nothing that reads as generated.
+  What was chosen: a navy `#0F2A44` first screen that fits one screen, with the plain line of the firm
+  («Аудит, налоги и консалтинг») as a very large white Piazzolla title, one short line, one action and the four main
+  directions; the owl stays only in the header logo. "More air" means lower density, not bigger paddings: fewer words
+  and elements per screen, the main thing larger. Services on the home page are a list of titles on the `#EEF5FB`
+  band, not cards; the leadership block shows only the head of the firm (`lead: true`) with a portrait and no
+  biography; under it a grid of black-and-white portraits of the team switches itself on once three or more members
+  who are not the head have entries (nine are planned; a member without a photo gets initials); the contact panel
+  is navy.
+- Orange `#F87831` is a full accent since 29.11.2026, but dosed: thin strokes (the auditor's tick of
+  `src/components/Tick.astro`, the short line of an eyebrow, hover underlines, focus rings) and one solid use, the
+  action button `.btn-accent` (navy text on orange, 5.38:1). No orange fields, bands, large shapes or orange text.
+  Measured rule: saturated pixels stay at or under 3% of any 1440×900 screen of the home page (a first attempt at
+  9–79% was rejected by the owner as garish; a survey of 74 sites gave a median of about 3%). The auditor's tick is
+  the firm's own graphic device; do not replace it with icons or emoji and do not fill it.
+- Text contrast is at least 4.5:1. Sky `#3080C0` fails as a text colour on white and on navy and as a ground under
+  white text (4.22:1): it is for fields and strokes without text. Labels and eyebrows use `--c-sky-dark`.
+- The inner pages keep design v3: white tall header with the owl mark and the wordmark; navy panels with
+  thin-bordered cards; numbered steps; posts as bordered cards; near-black `#0B1420` footer. Sections breathe at
+  128–136 px. Colours and fonts only from the tokens in `global.css`; a new token needs the owner's word. Fonts were
+  changed by the owner on 27.11.2026 to the pairing of a printed magazine on every page: Piazzolla (serif) for the big
+  titles and the reading text, Onest (sans) for the interface — menu, buttons, labels, small headings, tables. The
+  wordmark is Piazzolla too. All from Fontsource. One light scheme.
   At 1180 px and below the header puts the logo and languages on the first row and the menu on a scrolling second
   row. `prototype/` shows the rejected v1 look; `design-v3/` is kept as the visual reference, not built.
+- The firm's site must not borrow the devices of the partner's personal site (owner, 29.11.2026): no white-and-cherry
+  scheme, no black rulers, no double "total" rule, no typographic cover with a name.
 - Articles are set as a magazine (owner, 27.11.2026): the article page and the lists under `/blog/` use
   `magazine.css` — a drop cap, a title of two or three lines with a clear gap to the lead, generous spacing on a
   desktop, hairlines and 6 px top bars instead of cards, the key points in a tinted box beside the text, a double rule before
-  the author. Colours stay the firm's tokens (ink rules, sky accents, the band tint); orange only in hover and focus.
+  the author. Colours stay the firm's tokens (ink rules, sky accents, the band tint); orange only in thin strokes, hover and focus.
   The opening `## Главное` list of a post is cut out of the rendered HTML by `splitTakeaways` in `src/lib/content.ts`
-  and shown in that box. The home page and every other page keep the layout of design v3.
+  and shown in that box. Every page other than the home page and the articles keeps the layout of design v3.
 - Every page sets `alternates` so hreflang is reciprocal and never points at a missing translation.
 - URLs: `/<lang>/section/slug/` with trailing slash; rubric and service keys are language-independent.
 - Uzbek is Latin script (`uz-Latn`); use the proper apostrophes oʻ, gʻ, ʼ.
