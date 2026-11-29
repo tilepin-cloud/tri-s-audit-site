@@ -24,7 +24,7 @@ const groups = [
   {groups.map((g) => (
     <section class="docs-group">
       <h2>{g.title}</h2>
-      <div class="grid">
+      <div class="grid grid-team">
         {g.members.map((m) => (
           <article class="card">
             <div class="portrait">{m.data.photo ? <img src={m.data.photo.src} alt="" width={m.data.photo.width} height={m.data.photo.height} loading="lazy" /> : <span aria-hidden="true">{initials(m.data.name)}</span>}</div>

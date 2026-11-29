@@ -40,7 +40,7 @@ export const firm = {
   mapUrl: 'https://maps.google.com/?q=Tashkent,+Shevchenko+28',
   /** Social channels. Empty string hides the link everywhere (header, footer, share, sameAs). */
   social: {
-    telegram: 'https://t.me/trisaudit', // [TBC] channel handle — owner
+    telegram: '', // канал не подтвержден владельцем, 29.11.2026
     linkedin: 'https://www.linkedin.com/company/tri-s-audit', // [TBC] — owner
     facebook: '',
     instagram: '',

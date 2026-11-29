@@ -4,9 +4,10 @@ import Base from '@/layouts/Base.astro';
 import Crumbs from '@/components/Crumbs.astro';
 import { LANGS, DOC_CATEGORIES, type Lang, type DocCategory } from '@/config/site';
 import { t, localePath, formatDate } from '@/i18n/utils';
-import { getDocuments } from '@/lib/content';
+import { getDocuments, hasDocuments } from '@/lib/content';
 
-export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+// No documents, no page: the section appears by itself with the first published document.
+export async function getStaticPaths() { return (await hasDocuments()) ? LANGS.map((lang) => ({ params: { lang } })) : []; }
 const lang = Astro.params.lang as Lang;
 const tr = t(lang);
 const docs = await getDocuments();

@@ -3,8 +3,8 @@
  * freshest posts with their Markdown twins. Generated from the same content as the pages, so it never drifts.
  */
 import type { APIRoute } from 'astro';
-import { LANGS, RUBRICS, firm, type Lang, type Rubric } from '@/config/site';
-import { getPosts, getServices, getTeam, getDocuments, postSlug, serviceSlug, entryKey } from '@/lib/content';
+import { LANGS, RUBRICS, firm } from '@/config/site';
+import { getPosts, getServices, getTeam, getDocuments, rubricsWithPosts, postSlug, serviceSlug, entryKey } from '@/lib/content';
 import { localePath } from '@/i18n/utils';
 
 export const GET: APIRoute = async ({ site }) => {
@@ -23,21 +23,21 @@ export const GET: APIRoute = async ({ site }) => {
   out.push(`- Citation: quote with a link to the canonical URL; every post has a Markdown twin at the same path with .md`);
   out.push(`- Guidance for AI assistants: ${abs('/en/for-ai/')}`);
   out.push('');
+  const docs = await getDocuments();
   for (const lang of LANGS) {
-    const [services, team, posts] = await Promise.all([getServices(lang), getTeam(lang), getPosts(lang)]);
+    const [services, team, posts, rubrics] = await Promise.all([getServices(lang), getTeam(lang), getPosts(lang), rubricsWithPosts(lang)]);
     out.push(`## ${lang.toUpperCase()}`);
     out.push(`- [Home](${abs(localePath(lang))})`);
-    out.push(`- [About](${abs(localePath(lang, 'about'))}) · [Contacts](${abs(localePath(lang, 'contacts'))}) · [Documents](${abs(localePath(lang, 'documents'))}) · [RSS](${abs(`/${lang}/rss.xml`)})`);
+    out.push(`- [About](${abs(localePath(lang, 'about'))}) · [Contacts](${abs(localePath(lang, 'contacts'))})${docs.length ? ` · [Documents](${abs(localePath(lang, 'documents'))})` : ''} · [RSS](${abs(`/${lang}/rss.xml`)})`);
     if (services.length) out.push(`- Services: ${services.map((s) => `[${s.data.title}](${abs(localePath(lang, 'services', serviceSlug(s)))})`).join(', ')}`);
     if (team.length) out.push(`- Team: ${team.map((m) => `[${m.data.name}](${abs(localePath(lang, 'team', entryKey(m)))})`).join(', ')}`);
-    out.push(`- Blog rubrics: ${(Object.keys(RUBRICS) as Rubric[]).map((r) => `[${RUBRICS[r][lang]}](${abs(localePath(lang, 'blog', 'rubric', r))})`).join(', ')}`);
+    if (rubrics.length) out.push(`- Blog rubrics: ${rubrics.map((r) => `[${RUBRICS[r][lang]}](${abs(localePath(lang, 'blog', 'rubric', r))})`).join(', ')}`);
     for (const p of posts.slice(0, 20)) {
       const path = localePath(lang, 'blog', postSlug(p));
       out.push(`- [${p.data.title}](${abs(path.replace(/\/$/, ''))}.md): ${p.data.description} (${p.data.date.toISOString().slice(0, 10)})`);
     }
     out.push('');
   }
-  const docs = await getDocuments();
   if (docs.length) {
     out.push('## Documents');
     docs.forEach((d) => out.push(`- [${d.data.title.en}](${abs(d.data.file)}): ${d.data.summary.en} (${d.data.languages.join(', ')}; ${d.data.date.toISOString().slice(0, 10)})`));

@@ -89,6 +89,9 @@ shows as many posts as the repository publishes.
   the author. Colours stay the firm's tokens (ink rules, sky accents, the band tint); orange only in thin strokes, hover and focus.
   The opening `## Главное` list of a post is cut out of the rendered HTML by `splitTakeaways` in `src/lib/content.ts`
   and shown in that box. Every page other than the home page and the articles keeps the layout of design v3.
+- A section without content is not built and not linked anywhere (menu, footer, llms.txt, sitemap); it appears by itself
+  with its first material (owner, 29.11.2026). Use `hasDocuments`, `rubricsWithPosts` and `rubricPaths` from
+  `src/lib/content.ts` (a rubric counts per language), and `getIssues()` for the issues.
 - Every page sets `alternates` so hreflang is reciprocal and never points at a missing translation.
 - URLs: `/<lang>/section/slug/` with trailing slash; rubric and service keys are language-independent.
 - Uzbek is Latin script (`uz-Latn`); use the proper apostrophes oʻ, gʻ, ʼ.

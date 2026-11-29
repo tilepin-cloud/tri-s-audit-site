@@ -2,19 +2,24 @@
 import Base from '@/layouts/Base.astro';
 import Crumbs from '@/components/Crumbs.astro';
 import PostRow from '@/components/PostRow.astro';
-import { LANGS, RUBRIC_KEYS, RUBRICS, type Lang, type Rubric } from '@/config/site';
+import { LANGS, RUBRICS, type Lang, type Rubric } from '@/config/site';
 import { t, localePath } from '@/i18n/utils';
-import { getPosts } from '@/lib/content';
+import { getPosts, rubricsWithPosts, rubricPaths } from '@/lib/content';
 
-export function getStaticPaths() { return LANGS.flatMap((lang) => RUBRIC_KEYS.map((rubric) => ({ params: { lang, rubric } }))); }
+// Only rubrics with at least one published post in the language are built (owner, 29.11.2026).
+export async function getStaticPaths() { return rubricPaths(); }
 const lang = Astro.params.lang as Lang;
 const rubric = Astro.params.rubric as Rubric;
 const tr = t(lang);
 const posts = (await getPosts(lang)).filter((p) => p.data.rubric === rubric);
 const title = RUBRICS[rubric][lang];
 const feed = `/${lang}/blog/rubric/${rubric}/rss.xml`;
+const rubrics = await rubricsWithPosts(lang);
+// hreflang only to the languages where this rubric has a page.
+const alternates: Partial<Record<Lang, string>> = {};
+for (const l of LANGS) if ((await rubricsWithPosts(l)).includes(rubric)) alternates[l] = localePath(l, 'blog', 'rubric', rubric);
 ---
-<Base lang={lang} title={`${title} — ${tr('blog.title')}`} description={`${tr('blog.title')}: ${title}. ${tr('blog.description')}`} section="blog"
+<Base lang={lang} title={`${title} — ${tr('blog.title')}`} description={`${tr('blog.title')}: ${title}. ${tr('blog.description')}`} section="blog" alternates={alternates}
   links={[{ rel: 'alternate', type: 'application/rss+xml', href: feed, title: `${title} — RSS` }]}>
   <div class="wrap page-head mag-head">
     <Crumbs items={[{ name: tr('nav.home'), href: localePath(lang) }, { name: tr('blog.title'), href: localePath(lang, 'blog') }, { name: title }]} />
@@ -24,7 +29,7 @@ const feed = `/${lang}/blog/rubric/${rubric}/rss.xml`;
   <div class="wrap page-body">
     <nav class="rubric-nav" aria-label={tr('blog.rubrics')}>
       <a href={localePath(lang, 'blog')}>{tr('blog.all')}</a>
-      {RUBRIC_KEYS.map((r) => <a href={localePath(lang, 'blog', 'rubric', r)} aria-current={r === rubric ? 'page' : undefined}>{RUBRICS[r][lang]}</a>)}
+      {rubrics.map((r) => <a href={localePath(lang, 'blog', 'rubric', r)} aria-current={r === rubric ? 'page' : undefined}>{RUBRICS[r][lang]}</a>)}
       <a href={feed}>RSS</a>
     </nav>
     <div class="rows">{posts.map((p) => <PostRow post={p} lang={lang} showRubric={false} />)}</div>

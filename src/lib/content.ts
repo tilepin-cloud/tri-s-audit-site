@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { LANGS, type Lang } from '@/config/site';
+import { LANGS, RUBRIC_KEYS, type Lang, type Rubric } from '@/config/site';
 import { splitId, slugFromBase } from '@/i18n/utils';
 
 export type Post = CollectionEntry<'posts'>;
@@ -71,6 +71,21 @@ export async function pageLangs(key: string): Promise<Lang[]> {
 
 export async function getDocuments(): Promise<Doc[]> {
   return (await getCollection('documents')).filter(visible).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+}
+/** A section without content is not built and not linked; it appears by itself with its first entry (owner, 29.11.2026). */
+export async function hasDocuments(): Promise<boolean> {
+  return (await getDocuments()).length > 0;
+}
+/** Rubrics that have at least one published post in this language, in the order of RUBRIC_KEYS. */
+export async function rubricsWithPosts(lang: Lang): Promise<Rubric[]> {
+  const used = new Set((await getPosts(lang)).map((p) => p.data.rubric));
+  return RUBRIC_KEYS.filter((r) => used.has(r));
+}
+/** Every (lang, rubric) pair that has a page: the static paths of the rubric page and its feed. */
+export async function rubricPaths(): Promise<{ params: { lang: Lang; rubric: Rubric } }[]> {
+  const out: { params: { lang: Lang; rubric: Rubric } }[] = [];
+  for (const lang of LANGS) for (const rubric of await rubricsWithPosts(lang)) out.push({ params: { lang, rubric } });
+  return out;
 }
 export async function getIssues(): Promise<Issue[]> {
   return (await getCollection('issues')).sort((a, b) => b.data.number - a.data.number);
