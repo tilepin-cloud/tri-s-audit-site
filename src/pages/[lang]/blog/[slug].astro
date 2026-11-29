@@ -42,7 +42,7 @@ const jsonLd = [
 ];
 ---
 <Base lang={lang} title={post.data.title} description={post.data.description} section="blog" alternates={alternates} type="article" image={ogImage}
-  published={post.data.date} updated={post.data.updated} jsonLd={jsonLd}
+  published={post.data.date} updated={post.data.updated} jsonLd={jsonLd} canonicalUrl={post.data.canonical}
   links={[{ rel: 'alternate', type: 'text/markdown', href: mdUrl, title: 'Markdown' }, { rel: 'alternate', type: 'application/rss+xml', href: `/${lang}/blog/rubric/${post.data.rubric}/rss.xml`, title: `${rubricName} — RSS` }]}>
   <article class="wrap article">
     <header class="article__head">

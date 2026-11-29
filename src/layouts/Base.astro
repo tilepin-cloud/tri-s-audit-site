@@ -25,13 +25,17 @@ interface Props {
   /** Which top-level section is active, for aria-current in the navigation. */
   section?: 'services' | 'about' | 'team' | 'blog' | 'documents' | 'contacts' | 'search';
   noindex?: boolean;
+  /** A reprint: the address where the same text is primary. Only the canonical tag points there; og:url stays this page. */
+  canonicalUrl?: string;
   /** Extra <link rel="alternate"> entries: feeds, markdown twin. */
   links?: { rel: string; type: string; href: string; title?: string }[];
 }
-const { lang, title, description, type = 'website', image, published, updated, jsonLd, section, noindex = false, links = [] } = Astro.props;
+const { lang, title, description, type = 'website', image, published, updated, jsonLd, section, noindex = false, canonicalUrl, links = [] } = Astro.props;
 const site = Astro.site ?? new URL('https://tri-s-audit.uz');
 const path = Astro.url.pathname;
 const canonical = new URL(path, site);
+// A page whose canonical address is elsewhere is not a landing page of this site: astro.config.mjs keeps it out of the sitemap.
+if (canonicalUrl) ((globalThis as { reprints?: Set<string> }).reprints ??= new Set()).add(canonical.pathname);
 const alternates: Partial<Record<Lang, string>> = Astro.props.alternates ?? Object.fromEntries(LANGS.map((l) => [l, switchLang(path, l)]));
 const ogImage = new URL(image ?? '/og/default.png', site);
 const tr = t(lang);
@@ -46,7 +50,7 @@ const previewNoindex = import.meta.env.NOINDEX === '1';
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={canonical.href} />
+  <link rel="canonical" href={canonicalUrl ?? canonical.href} />
   {(noindex || previewNoindex) && <meta name="robots" content="noindex, nofollow" />}
   {Object.entries(alternates).map(([l, p]) => (
     <link rel="alternate" hreflang={LANG_TAG[l as Lang]} href={new URL(p!, site).href} />

@@ -22,8 +22,10 @@ export default defineConfig({
     mdx(),
     sitemap({
       // hreflang lives in every page's <head> (reciprocal, only for existing translations); the sitemap stays plain.
-      // The root redirect page, the .md twins, the search page and the OG images are not landing pages.
-      filter: (page) => new URL(page).pathname !== '/' && !/\/(search|og)\//.test(page) && !page.endsWith('.md'),
+      // The root redirect page, the .md twins, the search page and the OG images are not landing pages;
+      // neither is a reprint whose canonical address is on another site (Base.astro collects those).
+      filter: (page) =>
+        new URL(page).pathname !== '/' && !/\/(search|og)\//.test(page) && !page.endsWith('.md') && !globalThis.reprints?.has(new URL(page).pathname),
     }),
   ],
   markdown: { shikiConfig: { theme: 'github-light' } },
