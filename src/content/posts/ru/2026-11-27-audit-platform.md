@@ -6,6 +6,7 @@ rubric: audit
 tags: ["контроль качества", "анализ рисков", "МСА", "Узбекистан"]
 author: tilepin
 translationKey: audit-platform
+canonical: https://tilep.in/pro/audit-platform/
 draft: false
 ---
 ## Главное

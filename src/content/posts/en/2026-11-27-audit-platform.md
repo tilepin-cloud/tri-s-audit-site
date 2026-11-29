@@ -6,6 +6,7 @@ rubric: audit
 tags: ["quality control", "risk analysis", "ISA", "Uzbekistan"]
 author: tilepin
 translationKey: audit-platform
+canonical: https://tilep.in/en/pro/audit-platform/
 draft: false
 reviewed: false
 ---

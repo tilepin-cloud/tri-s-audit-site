@@ -26,7 +26,9 @@ Readers contact the firm by e-mail or social channels only.
 7. **Firm facts live in `src/config/site.ts`** (names, address, registry, socials, rubrics). Change them there, not in texts.
 8. **A reprint does not point at the author's personal site** (owner, 27.11.2026). A text that first appeared on a
    partner's own site (tilep.in) is published here as the firm's article: no "first published on…" line and no link
-   to that site, in any language. The content gate fails on such a link.
+   to that site, in any language. The content gate fails on such a link. One exception (owner, 29.11.2026): the
+   `canonical:` field in the front matter may hold the address of the same text on that site. It goes only into the
+   hidden `<link rel="canonical">`, so search engines show the author's site and do not treat the two as duplicates.
 9. **No letter ё in Russian texts** (owner, 27.11.2026): write е, in content and in interface strings. The gate fails on it.
 10. **Plain words about the firm** (owner, 27.11.2026). Pages about the firm do not explain the quality system, name
     ISQM or the firm's internal documents, or describe internal roles and tools. Positions are the official ones:

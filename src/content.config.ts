@@ -26,6 +26,11 @@ const posts = defineCollection({
       translationKey: z.string(),
       /** URL slug; defaults to the file name without the date prefix. */
       slug: z.string().optional(),
+      /**
+       * Address of the same text in the same language where it is primary, for a reprint. It goes only into
+       * <link rel="canonical">: search engines show that address, the reader sees nothing (AGENTS.md rule 8).
+       */
+      canonical: z.string().url().optional(),
       cover: image().optional(),
       coverAlt: z.string().optional(),
       sources: z.array(z.object({ title: z.string(), url: z.string().url().optional() })).default([]),
