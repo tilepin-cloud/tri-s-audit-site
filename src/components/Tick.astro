@@ -1,0 +1,6 @@
+---
+/** The firm's device: a thin check mark. Colour comes from the parent (color: var(--c-orange)). */
+interface Props { size?: number; stroke?: number }
+const { size = 18, stroke = 2 } = Astro.props;
+---
+<svg class="tick" viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false" style={`width:${size}px;height:${size}px;flex:none`}><path d="M3 13.2 L9.3 20 L21 4.2" fill="none" stroke="currentColor" stroke-width={stroke} stroke-linecap="square" stroke-linejoin="miter" style="vector-effect:non-scaling-stroke" /></svg>

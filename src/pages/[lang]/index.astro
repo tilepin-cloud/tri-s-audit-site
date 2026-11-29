@@ -1,19 +1,19 @@
 ---
 /**
- * Home page in design v3: full-bleed hero with the firm name over the mountain photo, lead and four facts;
- * "Who we are"; the navy services panel with six cards; the numbered steps from pages/<lang>/home.md;
- * the leadership block on the band; three latest posts; the sky contact panel.
+ * Home page: the dark hero (components/HomeHero.astro); "Who we are" as a quiet statement; the six services as an
+ * airy list on the band; the numbered steps from pages/<lang>/home.md; portrait cards of the partners; three latest
+ * posts; the navy contact panel.
  */
-import { Image, Picture } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import PostCard from '@/components/PostCard.astro';
-import ServiceIcon from '@/components/ServiceIcon.astro';
+import { Image } from 'astro:assets';
+import HomeHero from '@/components/HomeHero.astro';
+import TeamCard from '@/components/TeamCard.astro';
 import { LANGS, HOME_SERVICES, firm, type Lang } from '@/config/site';
 import { t, localePath } from '@/i18n/utils';
 import { getPosts, getServices, getTeam, getPage, serviceSlug, entryKey } from '@/lib/content';
 import { organization, website } from '@/lib/schema';
-import heroPhoto from '@/assets/hero-mountains.jpg';
 
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
@@ -21,35 +21,19 @@ const tr = t(lang);
 const [posts, services, team, home] = await Promise.all([getPosts(lang), getServices(lang), getTeam(lang), getPage(lang, 'home')]);
 if (!home) throw new Error(`pages/${lang}/home.md is missing`);
 const { Content: Steps } = await render(home);
-const leader = team.find((m) => m.data.lead);
-const LeaderBio = leader ? (await render(leader)).Content : null;
+const byOrder = (a: (typeof team)[number], b: (typeof team)[number]) => a.data.order - b.data.order;
+const leaders = team.filter((m) => m.data.lead).sort(byOrder);
+// Home shows the intro of the head's biography: body paragraphs before the first "## " heading, at most three; else the summary.
+const introOf = (m?: (typeof team)[number]) => {
+  const paras = (m?.body ?? '').split(/\n##\s/)[0].split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean).slice(0, 3);
+  return paras.length ? paras : m?.data.summary ? [m.data.summary] : [];
+};
+const leadBio = leaders.length === 1 ? introOf(leaders[0]) : [];
+const staff = team.filter((m) => !m.data.lead).sort(byOrder);
 const homeServices = HOME_SERVICES.map((k) => services.find((s) => entryKey(s) === k)).filter((s) => s !== undefined);
-const facts: [string, string][] = [
-  [tr('fact.auditTitle'), tr('fact.audit')],
-  [tr('fact.isaTitle'), tr('fact.isa')],
-  [tr('fact.ifrsTitle'), tr('fact.ifrs')],
-  [tr('fact.forensicTitle'), tr('fact.forensic')],
-];
 ---
 <Base lang={lang} title={home.data.title} description={home.data.description} jsonLd={[organization(lang), website(lang)]}>
-  <section class="hero" id="top">
-    <div class="hero-bg" aria-hidden="true">
-      <Picture src={heroPhoto} widths={[800, 1400, 2400]} sizes="100vw" formats={['webp']} fallbackFormat="jpg" alt="" loading="eager" fetchpriority="high" decoding="async" />
-    </div>
-    <div class="wrap">
-      <div class="hero-top">
-        <p class="eyebrow eyebrow-plain eyebrow-center">{tr('hero.eyebrow')}</p>
-        <h1 class="hero-title">{firm.shortName}</h1>
-      </div>
-      <div class="hero-lower">
-        <p class="hero-lead">{home.data.description}</p>
-        <div class="facts">
-          {facts.map(([title, text]) => <div><b>{title}</b><span>{text}</span></div>)}
-        </div>
-      </div>
-      <span class="visually-hidden">{tr('hero.photoCredit')}</span>
-    </div>
-  </section>
+  <HomeHero lang={lang} />
 
   {home.data.about && (
     <section class="section" id="about">
@@ -66,25 +50,19 @@ const facts: [string, string][] = [
     </section>
   )}
 
-  <section class="panel-navy" id="services">
-    <div class="wrap">
-      <div class="section-intro">
-        <p class="eyebrow eyebrow-center">{tr('home.services')}</p>
+  <section class="band" id="services">
+    <div class="wrap cols-4-8">
+      <div>
+        <p class="eyebrow">{tr('home.services')}</p>
         <h2>{tr('home.servicesTitle')}</h2>
-        <p>{tr('home.servicesLead')}</p>
+        <p class="svc-lead">{tr('home.servicesLead')}</p>
+        <a class="more" href={localePath(lang, 'services')}>{services.length === 9 ? tr('home.allNineServices') : tr('home.allServices')} <span aria-hidden="true">→</span></a>
       </div>
-      <div class="cards-3">
+      <ul class="svc-list">
         {homeServices.map((s) => (
-          <article class="card">
-            <ServiceIcon name={entryKey(s)} />
-            <h3><a href={localePath(lang, 'services', serviceSlug(s))}>{s.data.title}</a></h3>
-            <p>{s.data.summary}</p>
-          </article>
+          <li><a href={localePath(lang, 'services', serviceSlug(s))}><span>{s.data.title}</span></a></li>
         ))}
-      </div>
-      <div class="center-row">
-        <a class="btn-outline-light" href={localePath(lang, 'services')}>{services.length === 9 ? tr('home.allNineServices') : tr('home.allServices')} <span aria-hidden="true">→</span></a>
-      </div>
+      </ul>
     </div>
   </section>
 
@@ -99,19 +77,43 @@ const facts: [string, string][] = [
     </div>
   </section>
 
-  {leader && LeaderBio && (
-    <section class="band" id="team">
-      <div class="wrap cols-5-7 leader" style="align-items:center">
-        <div>
-          {leader.data.photo && <Image class="lead-photo" src={leader.data.photo} alt={leader.data.name} width={760} widths={[380, 760]} sizes="(max-width: 980px) 100vw, 380px" loading="lazy" />}
-        </div>
-        <div>
-          <p class="eyebrow">{tr('home.team')}</p>
-          <h2>{leader.data.name}</h2>
-          <p class="role">{leader.data.role}</p>
-          <div class="bio"><LeaderBio /></div>
-          <a class="more" href={localePath(lang, 'team')}>{tr('home.allTeam')} <span aria-hidden="true">→</span></a>
-        </div>
+  {leaders.length > 0 && (
+    <section class="section" id="team">
+      <div class="wrap">
+        {leaders.length === 1 ? (
+          <div class="cols-5-7 lead-feature">
+            <div>
+              {leaders[0].data.photo && <Image class="lead-photo" src={leaders[0].data.photo} alt={leaders[0].data.name} width={760} widths={[380, 760]} sizes="(max-width: 980px) 100vw, 380px" loading="lazy" />}
+            </div>
+            <div>
+              <p class="eyebrow">{tr('home.team')}</p>
+              <h2><a href={localePath(lang, 'team', entryKey(leaders[0]))}>{leaders[0].data.name}</a></h2>
+              <p class="lead-role">{leaders[0].data.role}</p>
+              {leadBio.length > 0 && <div class="lead-bio">{leadBio.map((x) => <p>{x}</p>)}</div>}
+              <a class="more" href={localePath(lang, 'team')}>{tr('home.allTeam')} <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        ) : (
+          <div class="cols-4-8">
+            <div class="team-intro">
+              <p class="eyebrow">{tr('nav.team')}</p>
+              <h2>{tr('team.leadership')}</h2>
+              <a class="more" href={localePath(lang, 'team')}>{tr('home.allTeam')} <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="team-grid">
+              {leaders.map((m) => <TeamCard member={m} lang={lang} />)}
+            </div>
+          </div>
+        )}
+        {/* The staff grid switches itself on when three or more people besides the head have a card. */}
+        {staff.length >= 3 && (
+          <div class="staff">
+            <h3>{tr('team.title')}</h3>
+            <div class="staff-grid">
+              {staff.map((m) => <TeamCard member={m} lang={lang} compact />)}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   )}

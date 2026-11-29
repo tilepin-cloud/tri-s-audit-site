@@ -1,12 +1,12 @@
 ---
 title: "Firma haqida"
-description: "TRI-S-AUDIT — audit, soliq va konsalting. Oʻzbekistonda 2002 yildan beri ishlaymiz: moliyaviy hisobot auditi, soliq konsaltingi, moliyaviy hisobotning xalqaro standartlari (MHXS) boʻyicha hisobot va forenzik."
-updated: 2026-11-27
+description: "TRI-S-AUDIT — audit, soliq va konsalting. Oʻzbekistonda 2003 yildan beri ishlaymiz: moliyaviy hisobot auditi, soliq konsaltingi, moliyaviy hisobotning xalqaro standartlari (MHXS) boʻyicha hisobot va forenzik."
+updated: 2026-11-29
 reviewed: false
 ---
 ## Biz kimmiz
 
-TRI-S-AUDIT — mustaqil firma: audit, soliq va konsalting. Biz Oʻzbekistonda 2002 yildan beri ishlaymiz va Oʻzbekiston Respublikasi Moliya vazirligining auditorlik tashkilotlari reestriga kiritilganmiz.
+TRI-S-AUDIT — mustaqil firma: audit, soliq va konsalting. Biz Oʻzbekistonda 2003 yildan beri ishlaymiz va Oʻzbekiston Respublikasi Moliya vazirligining auditorlik tashkilotlari reestriga kiritilganmiz.
 
 Zamonaviy audit usullarini qoʻllaymiz. Ish yillari davomida firmaning salmoqli mijozlar bazasi shakllandi.
 

@@ -1,6 +1,7 @@
 ---
 name: "Svetlana Alekseyevna Golosova"
 role: "Direktor — boshqaruvchi hamkor"
+summary: "Firmani boshqaradi va mijozlar bilan ishlash uchun masʼul."
 credentials:
   - "Auditor, Oʻzbekiston Respublikasi malaka sertifikati"
 photo: ../../../assets/team/golosova.jpg

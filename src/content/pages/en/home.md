@@ -1,13 +1,12 @@
 ---
 title: "Audit, Tax & Advisory"
-description: "Audit of financial statements, tax advice, reporting under International Financial Reporting Standards (IFRS) and forensic work. In Uzbekistan since 2002."
-updated: 2026-11-27
+description: "Audit of financial statements, tax advice, reporting under International Financial Reporting Standards (IFRS) and forensic work. In Uzbekistan since 2003."
+updated: 2026-11-29
 about:
-  title: "Independent audit since 2002"
+  title: "Independent audit since 2003"
   text:
-    - "TRI-S-AUDIT has worked in Uzbekistan since 2002. The firm is entered in the register of audit organisations of the Ministry of Finance. We audit financial statements in accordance with the International Standards on Auditing published by the International Auditing and Assurance Standards Board of the International Federation of Accountants and use modern audit methods."
-    - "Our main lines of work are audit, tax advice, IFRS reporting and forensic work."
-    - "Over the years the firm has built a solid client base. We write reports, opinions and correspondence in Russian, English and Uzbek."
+    - "TRI-S-AUDIT has worked in Uzbekistan since 2003. The firm is entered in the register of audit organisations of the Ministry of Finance."
+    - "We write reports, opinions and correspondence in Russian, English and Uzbek."
 howLead: "The order of work is the same for every engagement."
 ---
 <ol class="steps">

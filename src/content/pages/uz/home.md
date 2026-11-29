@@ -1,13 +1,12 @@
 ---
 title: "Audit, soliq va konsalting"
-description: "Moliyaviy hisobot auditi, soliq konsaltingi, moliyaviy hisobotning xalqaro standartlari (MHXS) boʻyicha hisobot va forenzik. Oʻzbekistonda 2002 yildan beri ishlaymiz."
-updated: 2026-11-27
+description: "Moliyaviy hisobot auditi, soliq konsaltingi, moliyaviy hisobotning xalqaro standartlari (MHXS) boʻyicha hisobot va forenzik. Oʻzbekistonda 2003 yildan beri ishlaymiz."
+updated: 2026-11-29
 about:
-  title: "2002 yildan beri mustaqil audit"
+  title: "2003 yildan beri mustaqil audit"
   text:
-    - "TRI-S-AUDIT Oʻzbekistonda 2002 yildan beri ishlaydi. Firma Moliya vazirligining auditorlik tashkilotlari reestriga kiritilgan. Moliyaviy hisobot auditini Xalqaro buxgalterlar federatsiyasining Audit va ishonchni taʼminlaydigan topshiriqlarning xalqaro standartlari boʻyicha kengashi eʼlon qiladigan auditning xalqaro standartlariga muvofiq oʻtkazamiz va zamonaviy audit usullarini qoʻllaymiz."
-    - "Asosiy yoʻnalishlarimiz — audit, soliq konsaltingi, MHXS boʻyicha hisobot va forenzik."
-    - "Ish yillari davomida firmaning salmoqli mijozlar bazasi shakllandi. Hisobot, xulosa va yozishmalarni rus, ingliz va oʻzbek tillarida yuritamiz."
+    - "TRI-S-AUDIT Oʻzbekistonda 2003 yildan beri ishlaydi. Firma Moliya vazirligining auditorlik tashkilotlari reestriga kiritilgan."
+    - "Hisobot, xulosa va yozishmalarni rus, ingliz va oʻzbek tillarida yuritamiz."
 howLead: "Ish tartibi har qanday topshiriq uchun bir xil."
 ---
 <ol class="steps">

@@ -1,12 +1,12 @@
 ---
 title: "Huquqiy maʼlumot"
 description: "TRI-S-AUDIT rekvizitlari, sayt materiallaridan foydalanish shartlari va maʼlumotlarni qayta ishlash haqida maʼlumot: sayt shaxsga doir maʼlumotlarni yigʻmaydi va cookie ishlatmaydi."
-updated: 2026-11-09
+updated: 2026-11-29
 reviewed: false
 ---
 ## Rekvizitlar
 
-«TRI-S-AUDIT» MChJ shaklidagi auditorlik tashkiloti. Oʻzbekiston Respublikasi Moliya vazirligining auditorlik tashkilotlari reestriga kiritilgan. 2002 yildan beri ishlaydi. STIR 204722723. Manzil: 100060, Toshkent shahri, Mirobod tumani, T. Shevchenko koʻchasi, 28.
+«TRI-S-AUDIT» MChJ shaklidagi auditorlik tashkiloti. Oʻzbekiston Respublikasi Moliya vazirligining auditorlik tashkilotlari reestriga kiritilgan. 2003 yildan beri ishlaydi. STIR 204722723. Manzil: 100060, Toshkent shahri, Mirobod tumani, T. Shevchenko koʻchasi, 28.
 
 ## Sayt materiallari
 

@@ -66,13 +66,15 @@ const team = defineCollection({
     z.object({
       name: z.string(),
       role: z.string(),
+      /** One or two lines for the cards: a short biography or achievements. */
+      summary: z.string().max(220).optional(),
       credentials: z.array(z.string()).default([]),
       photo: image().optional(),
       linkedin: z.string().url().optional(),
       email: z.string().email().optional(),
       order: z.number().int(),
       partner: z.boolean().default(false),
-      /** The head of the firm: shown on the home page with photo and biography. */
+      /** The head of the firm: shown on the home page with photo and the intro of the biography. */
       lead: z.boolean().default(false),
       draft: z.boolean().default(false),
       reviewed: z.boolean().default(true),
