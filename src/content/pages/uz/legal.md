@@ -1,6 +1,6 @@
 ---
 title: "Huquqiy maʼlumot"
-description: "TRI-S-AUDIT rekvizitlari, sayt materiallaridan foydalanish shartlari va maʼlumotlarni qayta ishlash haqida maʼlumot: sayt shaxsga doir maʼlumotlarni yigʻmaydi va cookie ishlatmaydi."
+description: "TRI-S-AUDIT rekvizitlari, sayt materiallaridan foydalanish shartlari va maʼlumotlarni qayta ishlash haqida maʼlumot: sayt shaxsga doir maʼlumotlarni yigʻmaydi."
 updated: 2026-11-29
 reviewed: false
 ---
@@ -14,7 +14,7 @@ Saytdagi nashrlar va hujjatlarni manba va kanonik manzilga havola koʻrsatilgan 
 
 ## Tashrif buyuruvchilar maʼlumotlari
 
-Sayt statik: u shaxsga doir maʼlumotlarni yigʻmaydi, cookie oʻrnatmaydi, shakllar va shaxsiy kabinetlarni oʻz ichiga olmaydi. Tashrif statistikasi foydalanuvchini aniqlamasdan, xosting-provayderning vositalari bilan shaxssiz yuritiladi. Tashqi resurslarga (Telegram, LinkedIn, xaritalar) havolalar oʻz shartlariga ega xizmatlarga olib boradi.
+Sayt statik: u shaxsga doir maʼlumotlarni yigʻmaydi, shakllar va shaxsiy kabinetlarni oʻz ichiga olmaydi. Tashrif statistikasi foydalanuvchini aniqlamasdan, xosting-provayderning vositalari bilan shaxssiz yuritiladi. Tashqi resurslarga (Telegram, LinkedIn, xaritalar) havolalar oʻz shartlariga ega xizmatlarga olib boradi.
 
 ## Mijozlarning shaxsga doir maʼlumotlari
 

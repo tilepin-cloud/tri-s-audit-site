@@ -1,6 +1,6 @@
 ---
 title: "Legal information"
-description: "TRI-S-AUDIT particulars, terms of use of the website materials and information on data processing: the website does not collect personal data and does not use cookies."
+description: "TRI-S-AUDIT particulars, terms of use of the website materials and information on data processing: the website does not collect personal data."
 updated: 2026-11-29
 ---
 ## Particulars
@@ -13,7 +13,7 @@ The publications and documents on the website may be quoted and paraphrased with
 
 ## Visitor data
 
-The website is static: it does not collect personal data, does not set cookies, and has no forms or personal accounts. Visit statistics are kept anonymously by the hosting provider without identifying the user. Links to external resources (Telegram, LinkedIn, maps) lead to services with their own terms.
+The website is static: it does not collect personal data and has no forms or personal accounts. Visit statistics are kept anonymously by the hosting provider without identifying the user. Links to external resources (Telegram, LinkedIn, maps) lead to services with their own terms.
 
 ## Personal data of clients
 

@@ -6,7 +6,7 @@ reaches `main`. Internal boards, the media plan and drafts live in the private r
 ## What the site is
 
 Astro, static output, three languages (`ru` primary, `en`, `uz` in Latin script), content in Markdown under
-`src/content/`, built by Cloudflare from GitHub. No forms, no comments, no accounts, no third-party scripts.
+`src/content/`, built by Cloudflare from GitHub. No forms, no comments, no accounts.
 Readers contact the firm by e-mail or social channels only.
 
 ## Hard rules
@@ -21,8 +21,9 @@ Readers contact the firm by e-mail or social channels only.
    edition (lex.uz for Uzbek acts, the IAASB Handbook 2026 for ISA/ISQM). If you cannot verify a number, do not write it.
 5. **Three languages share one `translationKey`.** A translation may lag, but never diverge in facts.
    Uzbek and English texts written by a model carry `reviewed: false` until a partner reviews them.
-6. **Nothing interactive.** Do not add forms, chat widgets, analytics scripts or external embeds. `_headers`
-   sets a strict CSP; a change there is a decision of the owner.
+6. **Nothing interactive.** Do not add forms, chat widgets or external embeds. `_headers`
+   sets a strict CSP; a change there is a decision of the owner. Cloudflare Web Analytics (the hosting provider's
+   script) is allowed by the owner's decision of 29.11.2026, and the CSP in `_headers` lets it through.
 7. **Firm facts live in `src/config/site.ts`** (names, address, registry, socials, rubrics). Change them there, not in texts.
 8. **A reprint does not point at the author's personal site** (owner, 27.11.2026). A text that first appeared on a
    partner's own site (tilep.in) is published here as the firm's article: no "first published on…" line and no link
