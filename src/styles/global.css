@@ -243,13 +243,24 @@ hr { border: 0; border-top: 1px solid var(--c-line); margin: 40px 0; }
 
 /* Home team: the head of the firm as a featured portrait; portrait cards when there are several leaders; a grid of the
    staff under them (components/TeamCard.astro). */
-.lead-feature { align-items: center; }
+.lead-feature { align-items: start; } /* top-aligned: stays deliberate whether the biography is two lines or a long text */
 .lead-photo { width: 100%; max-width: 380px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); display: block; }
 .lead-feature h2 { font-size: clamp(30px, 4.2vw, 44px); margin: 0; }
 .lead-role { margin: 12px 0 0; font-family: var(--f-label); font-weight: 600; font-size: 19px; line-height: 1.4; color: var(--c-sky-dark); }
 .lead-role + .more { margin-top: 27.5px; }
-.lead-summary { margin: 20px 0 0; max-width: 28em; font-family: var(--f-serif); font-optical-sizing: auto; font-weight: 400; font-size: 19px; line-height: 1.55; color: var(--c-text); }
-.lead-summary + .more { margin-top: 23.5px; }
+.member-head { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: center; }
+.member-head .lead-photo { max-width: 300px; }
+.member-head h1 { margin: 0; }
+.member-head .lead-role { margin-top: 12px; }
+.member-head .lead { margin-top: 20px; max-width: 30em; }
+@media (max-width: 980px) { .member-head { grid-template-columns: minmax(0, 1fr); gap: 28px; } .member-head .lead-photo { max-width: 240px; } }
+.lead-feature h2 a { display: block; min-height: 44px; color: inherit; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.lead-feature h2 a:hover, .lead-feature h2 a:focus-visible { text-decoration-color: var(--c-orange); }
+.lead-bio { margin-top: 24px; max-width: 30em; }
+.lead-bio p { margin: 0 0 14px; font-family: var(--f-serif); font-optical-sizing: auto; font-weight: 400; font-size: 19px; line-height: 1.6; color: var(--c-text); }
+.lead-bio p:first-child { color: var(--c-ink); }
+.lead-bio + .more { margin-top: 23.5px; }
+@media (max-width: 560px) { .lead-bio p { font-size: 18px; } }
 .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 32px 24px; }
 .team-intro h2 + .more { margin-top: 27.5px; }
 .staff { margin-top: 72px; }

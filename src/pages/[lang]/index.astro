@@ -23,6 +23,12 @@ if (!home) throw new Error(`pages/${lang}/home.md is missing`);
 const { Content: Steps } = await render(home);
 const byOrder = (a: (typeof team)[number], b: (typeof team)[number]) => a.data.order - b.data.order;
 const leaders = team.filter((m) => m.data.lead).sort(byOrder);
+// Home shows the intro of the head's biography: body paragraphs before the first "## " heading, at most three; else the summary.
+const introOf = (m?: (typeof team)[number]) => {
+  const paras = (m?.body ?? '').split(/\n##\s/)[0].split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean).slice(0, 3);
+  return paras.length ? paras : m?.data.summary ? [m.data.summary] : [];
+};
+const leadBio = leaders.length === 1 ? introOf(leaders[0]) : [];
 const staff = team.filter((m) => !m.data.lead).sort(byOrder);
 const homeServices = HOME_SERVICES.map((k) => services.find((s) => entryKey(s) === k)).filter((s) => s !== undefined);
 ---
@@ -81,9 +87,9 @@ const homeServices = HOME_SERVICES.map((k) => services.find((s) => entryKey(s) =
             </div>
             <div>
               <p class="eyebrow">{tr('home.team')}</p>
-              <h2>{leaders[0].data.name}</h2>
+              <h2><a href={localePath(lang, 'team', entryKey(leaders[0]))}>{leaders[0].data.name}</a></h2>
               <p class="lead-role">{leaders[0].data.role}</p>
-              {leaders[0].data.summary && <p class="lead-summary">{leaders[0].data.summary}</p>}
+              {leadBio.length > 0 && <div class="lead-bio">{leadBio.map((x) => <p>{x}</p>)}</div>}
               <a class="more" href={localePath(lang, 'team')}>{tr('home.allTeam')} <span aria-hidden="true">→</span></a>
             </div>
           </div>

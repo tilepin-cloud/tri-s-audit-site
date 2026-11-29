@@ -60,8 +60,9 @@ shows as many posts as the repository publishes.
   («Аудит, налоги и консалтинг») as a very large white Piazzolla title, one short line, one action and the four main
   directions; the owl stays only in the header logo. "More air" means lower density, not bigger paddings: fewer words
   and elements per screen, the main thing larger. Services on the home page are a list of titles on the `#EEF5FB`
-  band, not cards; the leadership block shows only the head of the firm (`lead: true`) with a portrait and no
-  biography; under it a grid of black-and-white portraits of the team switches itself on once three or more members
+  band, not cards; the leadership block shows only the head of the firm (`lead: true`) with a portrait and the
+  intro of her biography — the paragraphs of the entry that stand before its first `## ` heading, three at most; the
+  full biography with sections lives on the member page, which opens with a large portrait; under it a grid of black-and-white portraits of the team switches itself on once three or more members
   who are not the head have entries (nine are planned; a member without a photo gets initials); the contact panel
   is navy.
 - Orange `#F87831` is a full accent since 29.11.2026, but dosed: thin strokes (the auditor's tick of

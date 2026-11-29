@@ -74,7 +74,7 @@ const team = defineCollection({
       email: z.string().email().optional(),
       order: z.number().int(),
       partner: z.boolean().default(false),
-      /** The head of the firm: shown on the home page with photo and biography. */
+      /** The head of the firm: shown on the home page with photo and the intro of the biography. */
       lead: z.boolean().default(false),
       draft: z.boolean().default(false),
       reviewed: z.boolean().default(true),
