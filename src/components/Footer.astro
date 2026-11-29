@@ -4,9 +4,9 @@
  * the sections, the services shown on the home page, and the contacts — then a bottom row with the copyright,
  * the privacy line and the machine-readable feeds.
  */
-import { LANGS, HOME_SERVICES, firm, type Lang } from '@/config/site';
+import { HOME_SERVICES, firm, type Lang } from '@/config/site';
 import { t, localePath } from '@/i18n/utils';
-import { getServices, getIssues, serviceSlug, entryKey } from '@/lib/content';
+import { getServices, getIssues, hasDocuments, serviceSlug, entryKey } from '@/lib/content';
 
 interface Props { lang: Lang; alternates: Partial<Record<Lang, string>> }
 const { lang } = Astro.props;
@@ -23,7 +23,7 @@ const sections = [
   { href: localePath(lang, 'team'), label: tr('nav.team') },
   { href: localePath(lang, 'blog'), label: tr('nav.blog') },
   ...(hasIssues ? [{ href: localePath(lang, 'issues'), label: tr('nav.issues') }] : []),
-  { href: localePath(lang, 'documents'), label: tr('nav.documents') },
+  ...((await hasDocuments()) ? [{ href: localePath(lang, 'documents'), label: tr('nav.documents') }] : []),
   { href: localePath(lang, 'contacts'), label: tr('nav.contacts') },
 ];
 ---
@@ -63,7 +63,7 @@ const sections = [
     <div class="foot-bottom">
       <span>© {firm.foundedYear}–{year} {firm.shortName}. {tr('footer.copyright')}</span>
       <span>{tr('footer.privacy')}</span>
-      <span>{LANGS.map((l, i) => <>{i > 0 ? ' · ' : ''}<a href={`/${l}/rss.xml`}>RSS {l.toUpperCase()}</a></>)} · <a href="/llms.txt">llms.txt</a></span>
+      <span><a href={`/${lang}/rss.xml`}>RSS</a> · <a href="/llms.txt">llms.txt</a></span>
     </div>
   </div>
 </footer>
