@@ -1,6 +1,7 @@
 ---
 name: "Svetlana Golosova"
 role: "Director and Managing Partner"
+summary: "Runs the firm and is responsible for work with clients."
 credentials:
   - "Auditor, qualification certificate of the Republic of Uzbekistan"
 photo: ../../../assets/team/golosova.jpg

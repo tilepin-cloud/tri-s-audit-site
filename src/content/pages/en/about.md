@@ -1,11 +1,11 @@
 ---
 title: "About the firm"
-description: "TRI-S-AUDIT: audit, tax and advisory. In Uzbekistan since 2002: audit of financial statements, tax advice, reporting under International Financial Reporting Standards (IFRS) and forensic work."
-updated: 2026-11-27
+description: "TRI-S-AUDIT: audit, tax and advisory. In Uzbekistan since 2003: audit of financial statements, tax advice, reporting under International Financial Reporting Standards (IFRS) and forensic work."
+updated: 2026-11-29
 ---
 ## Who we are
 
-TRI-S-AUDIT is an independent firm: audit, tax and advisory. We have worked in Uzbekistan since 2002 and are entered in the register of audit organisations of the Ministry of Finance of the Republic of Uzbekistan.
+TRI-S-AUDIT is an independent firm: audit, tax and advisory. We have worked in Uzbekistan since 2003 and are entered in the register of audit organisations of the Ministry of Finance of the Republic of Uzbekistan.
 
 We use modern audit methods. Over the years the firm has built a solid client base.
 

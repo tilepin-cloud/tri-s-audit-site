@@ -1,7 +1,7 @@
 /**
  * Firm-wide facts and switches. Edit here, never in templates.
  * Names, address and registry data follow the letterhead (logo/src/letterhead.py in the methodology repo)
- * and the auditor registry. The firm has worked since 2002; the registry number is not published (owner, 27.11.2026).
+ * and the auditor registry. The firm has worked since 2003 (owner, 29.11.2026: the earlier 2002 was an error); the registry number is not published (owner, 27.11.2026).
  */
 export type Lang = 'ru' | 'en' | 'uz';
 export const LANGS: Lang[] = ['ru', 'en', 'uz'];
@@ -21,7 +21,7 @@ export const firm = {
     en: 'TRI-S-AUDIT LLC, audit organisation', // [TBC] official English name — owner
     uz: '«TRI-S-AUDIT» MChJ auditorlik tashkiloti', // [TBC] official Uzbek name — owner
   },
-  foundedYear: 2002,
+  foundedYear: 2003,
   registry: {
     ru: 'Включена в реестр аудиторских организаций Министерства финансов Республики Узбекистан',
     en: 'Entered in the register of audit organisations of the Ministry of Finance of the Republic of Uzbekistan',

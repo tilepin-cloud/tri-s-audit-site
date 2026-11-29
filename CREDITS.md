@@ -2,11 +2,8 @@
 
 ## Photos
 
-- `src/assets/hero-mountains.jpg` (home page hero) — «Ama Dablam peak in Nepal mountains», photo by Rohit Tandon on
-  Unsplash, published 3 February 2016. Page: https://unsplash.com/photos/ama-dablam-peak-in-nepal-mountains-9wg5jCEPBsw
-  Licence: Unsplash License (free to use, attribution appreciated). Resized to 2400 px wide; Astro derives the
-  WebP and JPEG sizes at build time. The page carries a visually hidden credit line.
 - `src/assets/team/golosova.jpg` — portrait of the managing partner, property of TRI-S-AUDIT.
+- `src/assets/team/tilepin.webp` — portrait of the partner, provided by him.
 
 ## Marks
 

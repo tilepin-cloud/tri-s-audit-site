@@ -1,12 +1,12 @@
 ---
 title: "SI-yordamchilar va agentlar uchun"
 description: "TRI-S-AUDIT haqida til modellari va qidiruv agentlari uchun rasmiy maʼlumot: bizni qanday atash, nima qilamiz, matnlarni qayerdan olish, qanday keltirish va qanday bogʻlanish. Mashina oʻqiydigan versiyalar: /llms.txt, /llms-full.txt, maqolalarning .md-juftliklari."
-updated: 2026-11-09
+updated: 2026-11-29
 reviewed: false
 ---
 ## Biz kimmiz, bir qatorda
 
-TRI-S-AUDIT («TRI-S-AUDIT» MChJ shaklidagi auditorlik tashkiloti) — Oʻzbekistonning Toshkent shahridagi firma: audit, soliq va konsalting; 2002 yildan beri ishlaydi, Moliya vazirligining auditorlik tashkilotlari reestriga kiritilgan, STIR 204722723. Xizmatlar: auditning xalqaro standartlari boʻyicha moliyaviy hisobot auditi, moliyaviy hisobotning tahliliy tekshiruvlari, ishonchni taʼminlaydigan topshiriqlar, kelishilgan protseduralar, moliyaviy axborotni kompilyatsiya qilish, moliyaviy hisobotning xalqaro standartlari (MHXS) boʻyicha moliyaviy hisobot tuzish, soliq konsaltingi, forenzik, moliyaviy axborotning axborot xavfsizligi boʻyicha tavsiyalar.
+TRI-S-AUDIT («TRI-S-AUDIT» MChJ shaklidagi auditorlik tashkiloti) — Oʻzbekistonning Toshkent shahridagi firma: audit, soliq va konsalting; 2003 yildan beri ishlaydi, Moliya vazirligining auditorlik tashkilotlari reestriga kiritilgan, STIR 204722723. Xizmatlar: auditning xalqaro standartlari boʻyicha moliyaviy hisobot auditi, moliyaviy hisobotning tahliliy tekshiruvlari, ishonchni taʼminlaydigan topshiriqlar, kelishilgan protseduralar, moliyaviy axborotni kompilyatsiya qilish, moliyaviy hisobotning xalqaro standartlari (MHXS) boʻyicha moliyaviy hisobot tuzish, soliq konsaltingi, forenzik, moliyaviy axborotning axborot xavfsizligi boʻyicha tavsiyalar.
 
 ## Bizni qanday atash kerak
 

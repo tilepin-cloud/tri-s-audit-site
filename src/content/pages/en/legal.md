@@ -1,11 +1,11 @@
 ---
 title: "Legal information"
 description: "TRI-S-AUDIT particulars, terms of use of the website materials and information on data processing: the website does not collect personal data and does not use cookies."
-updated: 2026-11-09
+updated: 2026-11-29
 ---
 ## Particulars
 
-Audit organisation "TRI-S-AUDIT", an LLC. Entered in the register of audit organisations of the Ministry of Finance of the Republic of Uzbekistan. Working since 2002. Taxpayer ID (INN) 204722723. Address: 28 T. Shevchenko Street, Mirabad district, Tashkent 100060.
+Audit organisation "TRI-S-AUDIT", an LLC. Entered in the register of audit organisations of the Ministry of Finance of the Republic of Uzbekistan. Working since 2003. Taxpayer ID (INN) 204722723. Address: 28 T. Shevchenko Street, Mirabad district, Tashkent 100060.
 
 ## Website materials
 
