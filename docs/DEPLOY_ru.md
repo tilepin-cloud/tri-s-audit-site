@@ -45,7 +45,7 @@
 3. В проекте Workers: Custom domains → `tri-s-audit.uz` и `www.tri-s-audit.uz` (www → редирект на корень правилом Bulk Redirect или Redirect Rule, 301). Убрать `NOINDEX` из production-переменных, пересобрать.
 4. Старый сайт на Beget: выгрузить список URL (из бэкапа или Яндекс.Вебмастера), заполнить `public/_redirects` строками `старый_путь  /ru/новый/  301`, закоммитить. Затем хостинг Beget отключить.
 5. Google Search Console и Яндекс.Вебмастер: подтвердить домен (DNS TXT), отправить `https://tri-s-audit.uz/sitemap-index.xml`. Для IndexNow: сгенерировать ключ (32 hex-символа), сохранить файл `public/<ключ>.txt` с ключом внутри и секрет `INDEXNOW_KEY`.
-6. Cloudflare → Web Analytics → включить для домена (без cookie); фрагмент кода не нужен, если включить через Workers settings → Observability.
+6. Cloudflare → Web Analytics → включить для домена; фрагмент кода не нужен, если включить через Workers settings → Observability.
 7. Зона `tri-s-audit.uz`: Speed → HTTP/3 off; ECH off (через API, как для `tilep.in`), если провайдеры в Узбекистане режут соединение.
 8. В `00_Methodology`: добавить строки в `DECISIONS.md` и `REG-RES-001` (публичный сайт, репозитории `tri-s-audit-site` и `tri-s-audit-desk`, Workers Builds) — ресурс без строки реестра не применяется.
 

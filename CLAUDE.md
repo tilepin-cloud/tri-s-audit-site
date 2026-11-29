@@ -92,6 +92,9 @@ shows as many posts as the repository publishes.
 - A section without content is not built and not linked anywhere (menu, footer, llms.txt, sitemap); it appears by itself
   with its first material (owner, 29.11.2026). Use `hasDocuments`, `rubricsWithPosts` and `rubricPaths` from
   `src/lib/content.ts` (a rubric counts per language), and `getIssues()` for the issues.
+- Cloudflare Web Analytics is allowed (owner, 29.11.2026): Cloudflare inserts its script itself, the CSP in
+  `public/_headers` lets it through; the site no longer promises
+  that it stores nothing in the visitor's browser.
 - Every page sets `alternates` so hreflang is reciprocal and never points at a missing translation.
 - URLs: `/<lang>/section/slug/` with trailing slash; rubric and service keys are language-independent.
 - Uzbek is Latin script (`uz-Latn`); use the proper apostrophes oʻ, gʻ, ʼ.
