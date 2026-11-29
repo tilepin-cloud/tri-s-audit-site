@@ -128,7 +128,7 @@ const homeServices = HOME_SERVICES.map((k) => services.find((s) => entryKey(s) =
           </div>
           <a class="more" href={localePath(lang, 'blog')}>{tr('home.allPosts')} <span aria-hidden="true">→</span></a>
         </div>
-        <div class="cards-3">{posts.slice(0, 3).map((p) => <PostCard post={p} lang={lang} />)}</div>
+        <div class={`cards-3${posts.length < 3 ? ` cards-${posts.length}` : ''}`}>{posts.slice(0, 3).map((p) => <PostCard post={p} lang={lang} />)}</div>
       </div>
     </section>
   )}
